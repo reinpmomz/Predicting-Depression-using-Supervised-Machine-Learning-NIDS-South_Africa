@@ -40,13 +40,22 @@ jobs:
           Rscript ./9.deployment/vetiver_best_model.R
 
       # -------------------------
+      # Modify Dockerfile 
+      # -------------------------
+      - name: Add model_board to Dockerfile
+        run: |
+          if ! grep -q '^COPY model_board /opt/ml/model_board' Dockerfile; then
+            sed -i '/^COPY plumber.R/i COPY model_board /opt/ml/model_board' Dockerfile
+          fi
+      
+      # -------------------------
       # Commit changes to Repo
       # -------------------------
       - name: Commit generated vetiver files
         run: |
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
-          git add plumber.R vetiver_renv.lock model_board/
+          git add plumber.R vetiver_renv.lock model_board/ Dockerfile
           git commit -m 'Vetiver files updated' || echo "No changes to commit"
           git push origin || echo "No changes to commit"
         env:
