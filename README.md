@@ -108,9 +108,26 @@ Check that the container is running
 docker ps -a
 ```
 
-Test API
+Test API 
+**Health Check - Check whether the API is running**
 ```bash
-curl http://localhost:8000
+http://localhost:8000/ping
+```
+**Model metadata - View model information**
+```bash
+http://localhost:8000/metadata
+```
+**Input data prototype - Expected prediction inputs**
+```bash
+http://localhost:8000/ping
+```
+**Swagger UI API documentation - Interactive interface for exploring the API**
+```bash
+http://localhost:8000/__docs__/
+```
+**OpenAPI specification for your Vetiver API in JSON format**
+```bash
+http://localhost:8000/openapi.json
 ```
 
 Check logs
