@@ -81,7 +81,7 @@ The YAML file uses GitHub repository secrets for referencing the `DOCKER_USERNAM
    3. Navigate to Account settings.
    4. Select Personal access tokens.
    5. Click Generate new token.
-   6. Provide a description, e.g., "Predicting-Anxiety_github actions".
+   6. Provide a description, e.g., "Predicting-Depression_github actions".
    7. Set the appropriate access permissions: **Read & Write** – required if GitHub Actions will push Docker images to Docker Hub.
    8. Generate and copy the token. **Important: Copy the token immediately because Docker Hub may not display it again.**
     
