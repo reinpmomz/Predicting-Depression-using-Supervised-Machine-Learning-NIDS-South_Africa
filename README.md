@@ -107,8 +107,7 @@ Check that the container is running
 ```bash
 docker ps -a
 ```
-
-Test API 
+ 
 **Health Check - Check whether the API is running**
 ```bash
 http://localhost:8000/ping
