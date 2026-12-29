@@ -18,6 +18,7 @@ caret_varimp_df <- sapply(ls(pattern = "_train_caret$"), function(x){
 }, simplify=FALSE)
 
 caret_varimp_all_df <- do.call("rbind", caret_varimp_df) %>%
-  dplyr::filter(!variable %in% c("pid")) %>%
-  dplyr::left_join(data_names_train_df, by = c("analysis"))
+  dplyr::left_join(data_names_train_df, by = c("analysis")) %>%
+  dplyr::left_join(model_names_df, by = c("label")) %>%
+  dplyr::filter(!variable %in% c(study_id_vars))
 

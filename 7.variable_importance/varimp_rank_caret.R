@@ -17,9 +17,9 @@ caret_varfreq_df <- caret_varimp_all_df %>%
             by = c("variable")) %>%
   dplyr::mutate(terms = ifelse(variable %in% c("time_lag"), "time_lag" , terms)) %>%
   tidyr::drop_na(terms) %>%
-  dplyr::group_by(variable, label, analysis, analysis_name, terms) %>%
+  dplyr::group_by(variable, label_acronym, analysis, analysis_acronym, terms) %>%
   dplyr::summarise(overall = mean(dropout_loss, na.rm=TRUE), .groups = "drop") %>%
-  dplyr::group_by(analysis, analysis_name, label) %>%
+  dplyr::group_by(analysis, analysis_acronym, label_acronym) %>%
   dplyr::arrange(desc(overall), .by_group=TRUE) %>%
   dplyr::mutate(pos = 1:n()) %>%
   dplyr::ungroup() %>% 
@@ -28,7 +28,7 @@ caret_varfreq_df <- caret_varimp_all_df %>%
          #, new_terms=fct_reorder(terms, new_pos, mean)
   ) %>% 
   #filter(as.numeric(new_terms) <= caret_total_n) %>% 
-  dplyr::group_by(analysis, analysis_name, terms, new_pos) %>% 
+  dplyr::group_by(analysis, analysis_acronym, terms, new_pos) %>% 
   dplyr::count() %>% 
   dplyr::ungroup() %>%
   droplevels()

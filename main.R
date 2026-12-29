@@ -224,6 +224,14 @@ source("./8.shap/shap_best_caret_plots.R")
 ################################################################################
 
 ## Deployment via MLOps (Machine Learning Operations)
+
+vetiver_model_name <- "depression-southafrica"
+
+## save vetiver_model_name object
+saveRDS(vetiver_model_name
+        , base::file.path(output_Dir, "vetiver_model_name.rds")
+        )
+
 source("./9.deployment/vetiver_best_model.R")
 
 ################################################################################
@@ -252,7 +260,8 @@ save(list = ls(all.names = TRUE)[ls(all.names = TRUE) %in% c("logistic_train_car
                                                              "best_model_caret_df", "outcome_vars",
                                                              "positive_class", "friedman_test_metrics_df", 
                                                              "friedman_test_all_df", "pairwilcox_test_metrics_df",
-                                                             "pairwilcox_test_metrics_all_df"
+                                                             "pairwilcox_test_metrics_all_df", "study_id_vars",
+                                                             "final_attribute"
                                                               )],
      file = "nids_train_models.RData",
      envir = .GlobalEnv #parent.frame()

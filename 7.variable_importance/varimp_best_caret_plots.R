@@ -9,17 +9,17 @@ library(stringr)
 working_directory
 ## Variable importance - Top 2 models across analysis name
 
-caret_varimp_plot <- sapply(unique(caret_varimp_all_df$analysis_name), function(x){
+caret_varimp_plot <- sapply(unique(caret_varimp_all_df$analysis_acronym), function(x){
   nn <- x
   
   ## Top 2 models across analysis name
   best_model <- caret_metrics_all_df %>%
-    dplyr::filter(analysis_name == nn) %>%
-    dplyr::group_by(analysis_name, label, scores) %>%
+    dplyr::filter(analysis_acronym == nn) %>%
+    dplyr::group_by(analysis_acronym, label_acronym, scores) %>%
     dplyr::summarise(mean_estimate = mean(estimate, na.rm = TRUE)
                      , .groups = 'drop'
                      ) %>%
-    tidyr::pivot_longer(!c(analysis_name, label, scores),
+    tidyr::pivot_longer(!c(analysis_acronym, label_acronym, scores),
                         names_to = "name", values_to = "value"
                         ) %>%
     dplyr::arrange(scores, forcats::as_factor(name)) %>%
@@ -27,7 +27,7 @@ caret_varimp_plot <- sapply(unique(caret_varimp_all_df$analysis_name), function(
     dplyr::mutate(rank = rank(-value, ties.method= "first")) %>%
     dplyr::ungroup() %>%
     dplyr::select(-value) %>%
-    dplyr::group_by(analysis_name, label) %>%
+    dplyr::group_by(analysis_acronym, label_acronym) %>%
     dplyr::summarise(mean_of_rank = mean(rank), .groups = 'drop') %>%
     dplyr::arrange(mean_of_rank) %>%
     dplyr::slice(1:2)
@@ -75,13 +75,13 @@ caret_varimp_plot <- sapply(unique(caret_varimp_all_df$analysis_name), function(
                      by = c("variable")) %>%
     dplyr::mutate(terms = ifelse(variable %in% c("time_lag"), "time_lag" , terms)) %>%
     tidyr::drop_na(terms) %>%
-    dplyr::filter(analysis_name == nn, 
-                  label %in% best_model$label[best_model$analysis_name == nn]) %>%
-    dplyr::mutate(label = forcats::as_factor(label))
+    dplyr::filter(analysis_acronym == nn, 
+                  label_acronym %in% best_model$label_acronym[best_model$analysis_acronym == nn]) %>%
+    dplyr::mutate(label_acronym = forcats::as_factor(label_acronym))
   
-  p <- sapply(unique(df_new$label), function(y){
-    df_new %>% dplyr::filter(analysis_name == nn, label == y) %>%
-      dplyr::group_by(terms, label, analysis, analysis_name) %>%
+  p <- sapply(unique(df_new$label_acronym), function(y){
+    df_new %>% dplyr::filter(analysis_acronym == nn, label_acronym == y) %>%
+      dplyr::group_by(terms, label_acronym, analysis, analysis_acronym) %>%
       dplyr::summarise(lower = quantile(dropout_loss, probs = 0.025, na.rm = TRUE),
                        estimate = quantile(dropout_loss, probs = 0.5, na.rm = TRUE),
                        upper = quantile(dropout_loss, probs = 0.975, na.rm = TRUE), .groups = "drop"
@@ -126,7 +126,7 @@ for (j in seq(length(caret_varimp_plot))) {
 }
 
 ## Variable importance - Best analysis name and model
-caret_varimp_best_model_plot <- sapply(unique(best_model_caret_df$analysis_name), function(x){
+caret_varimp_best_model_plot <- sapply(unique(best_model_caret_df$analysis_acronym), function(x){
   nn <- x
   
   best_model <- best_model_caret_df
@@ -170,13 +170,13 @@ caret_varimp_best_model_plot <- sapply(unique(best_model_caret_df$analysis_name)
                      by = c("variable")) %>%
     dplyr::mutate(terms = ifelse(variable %in% c("time_lag"), "time_lag" , terms)) %>%
     tidyr::drop_na(terms) %>%
-    dplyr::filter(analysis_name == nn, 
-                  label %in% best_model$label[best_model$analysis_name == nn]) %>%
-    dplyr::mutate(label = forcats::as_factor(label))
+    dplyr::filter(analysis_acronym == nn, 
+                  label_acronym %in% best_model$label_acronym[best_model$analysis_acronym == nn]) %>%
+    dplyr::mutate(label_acronym = forcats::as_factor(label_acronym))
   
-  p <- sapply(unique(df_new$label), function(y){
-    df_new %>% dplyr::filter(analysis_name == nn, label == y) %>%
-      dplyr::group_by(terms, label, analysis, analysis_name) %>%
+  p <- sapply(unique(df_new$label_acronym), function(y){
+    df_new %>% dplyr::filter(analysis_acronym == nn, label_acronym == y) %>%
+      dplyr::group_by(terms, label_acronym, analysis, analysis_acronym) %>%
       dplyr::summarise(lower = quantile(dropout_loss, probs = 0.025, na.rm = TRUE),
                        estimate = quantile(dropout_loss, probs = 0.5, na.rm = TRUE),
                        upper = quantile(dropout_loss, probs = 0.975, na.rm = TRUE), .groups = "drop"

@@ -30,7 +30,7 @@ hc = sort(sub("\\..*", "", hc))
 hc <- hc[!hc %in% 
            c("a_relnb", "best_race", "geo2001", "h_freqdomvio", "hiv_aids", "physically_handicapped", "ses_index")]
 
-hc <- c(hc, "epilepsy", "h_freqvio")
+hc <- c(unique(hc), "epilepsy", "h_freqvio")
 
 
 #### delete the elements that has the correlation greater than threshold
@@ -143,10 +143,4 @@ drop_feature_report <- paste0(
 )
 
 print(drop_feature_report)
-
-
-## save sample feature dataset
-saveRDS(df_drop_feature %>% dplyr::slice_sample(prop = 0.01, by = cesd_depression)
-        , base::file.path(output_Dir, "sample_features.rds")
-        )
 

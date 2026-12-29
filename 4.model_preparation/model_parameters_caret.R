@@ -49,9 +49,9 @@ model_params_table_output <-
                  value = c(params[["alpha"]],
                            paste(round(exp(seq(params[["lambda"]][1], params[["lambda"]][2], length.out=params[["lambda"]][3])),5)
                                  , collapse = ", "
-                             )
+                             ) 
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     } else if (x %in% c("enet")) {
       data.frame(model = x, parameter = c("alpha", "lambda"),
                  value = c(paste(round(seq(params[["alpha"]][1], params[["alpha"]][2], length.out=params[["alpha"]][3]),5)
@@ -61,21 +61,21 @@ model_params_table_output <-
                                  , collapse = ", "
                              )
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     } else if (x %in% c("knn")) {
       data.frame(model = x, parameter = c("k"),
-                 value = c(paste(seq(params[["k"]][1], params[["k"]][2], length.out=params[["k"]][3])
+                 value = c(paste(floor(seq(params[["k"]][1], params[["k"]][2], length.out=params[["k"]][3]))
                                  , collapse = ", "
                                  )
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     } else if (x %in% c("pls")) {
       data.frame(model = x, parameter = c("ncomp"),
-                 value = c(paste(seq(params[["ncomp"]][1], params[["ncomp"]][2], length.out=params[["ncomp"]][3])
+                 value = c(paste(floor(seq(params[["ncomp"]][1], params[["ncomp"]][2], length.out=params[["ncomp"]][3]))
                                  , collapse = ", "
                                  )
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     } else if (x %in% c("mda")) {
       data.frame(model = x, parameter = c("nprune", "degree", "subclasses", "K", "model", "NumVars", "lambda", "R"),
                  value = c(paste(floor(seq(params[["nprune"]][1], params[["nprune"]][2], length.out=params[["nprune"]][3]))
@@ -91,14 +91,14 @@ model_params_table_output <-
                                  ),
                            paste(params[["R"]], collapse = ", ")
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     } else if (x %in% c("nb")) {
       data.frame(model = x, parameter = c("laplace", "usekernel", "adjust"),
                  value = c(paste(params[["laplace"]], collapse = ", "),
                            params[["usekernel"]][1],
                            paste(params[["adjust"]], collapse = ", ")
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     } else if (x %in% c("svm")) {
       data.frame(model = x, parameter = c("C", "cost", "degree", "scale", "sigma"),
                  value = c(paste(params[["C"]], collapse = ", "),
@@ -107,7 +107,7 @@ model_params_table_output <-
                            params[["scale"]],
                            paste(params[["sigma"]], collapse = ", ")
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     } else if (x %in% c("gbm")) {
       data.frame(model = x, parameter = c("n.trees", "interaction.depth", "shrinkage", "n.minobsinnode"),
                  value = c(paste(params[["n.trees"]], collapse = ", "),
@@ -115,7 +115,7 @@ model_params_table_output <-
                            paste(params[["shrinkage"]], collapse = ", "),
                            paste(params[["n.minobsinnode"]], collapse = ", ")
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     } else if (x %in% c("rf")) {
       data.frame(model = x, 
                  parameter = c("mtry", "min.node.size", "splitrule", "num.trees", "regularization.factor"),
@@ -126,7 +126,7 @@ model_params_table_output <-
                            params[["num.trees"]],
                            params[["regularization.factor"]]
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     } else if (x %in% c("xgb")) {
       data.frame(model = x, 
                  parameter = c("nrounds", "eta", "gamma", "max_depth", "min_child_weight", "colsample_bytree",
@@ -143,7 +143,7 @@ model_params_table_output <-
                            params[["alpha"]],
                            paste(params[["subsample"]], collapse = ", ")
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     } else if (x %in% c("mlp")) {
       data.frame(model = x, 
                  parameter = c("size", "dropout", "batch_size", "lr", "rho", "decay", "cost", "activation"),
@@ -160,7 +160,7 @@ model_params_table_output <-
                                  , collapse = ", "),
                            paste(params[["activation"]], collapse = ", ")
                            ),
-                 train_resampling_method = "adaptive_cv" )
+                 train_resampling_method = model_control_caret$method )
     }
   
   

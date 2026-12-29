@@ -7,7 +7,7 @@ working_directory
 
 ## Get SHAP for best models
 test2 <- (test2 %>% 
-            dplyr::select(-any_of("pid"))
+            dplyr::select(-any_of(study_id_vars))
           )
 
 caret_shap_best_raw <- caret_shap(df=test2
@@ -63,12 +63,14 @@ print(caret_shap_best_bar_plot)
 
 ### Saving SHAP plot for best model
 ggsave(plot=caret_shap_best_bee_plot, height = 7, width = 10.5,
-       filename = paste0("caret_shap_best_model_bee_plot_",best_model_caret_df$label,"_",best_model_caret_df$analysis_name,".png"),
+       filename = paste0("caret_shap_best_model_bee_plot_",best_model_caret_df$label_acronym,"_"
+                         ,best_model_caret_df$analysis_acronym,".png"),
        path = output_plots_Dir, bg='white'
        )  
 
 ggsave(plot=caret_shap_best_bar_plot, height = 7, width = 10.5,
-       filename = paste0("caret_shap_best_model_bar_plot_",best_model_caret_df$label,"_",best_model_caret_df$analysis_name,".png"),
+       filename = paste0("caret_shap_best_model_bar_plot_",best_model_caret_df$label_acronym,"_"
+                         ,best_model_caret_df$analysis_acronym,".png"),
        path = output_plots_Dir, bg='white'
        )
 

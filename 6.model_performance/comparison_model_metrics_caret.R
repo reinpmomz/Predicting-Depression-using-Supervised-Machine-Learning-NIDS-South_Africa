@@ -1,6 +1,7 @@
 library(dplyr)
 library(rstatix)
 library(tibble)
+library(tidyr)
 
 working_directory
 ## Comparison of Metrics for sampling techniques
@@ -16,9 +17,19 @@ working_directory
 friedman_test_metrics_df <- sapply(as.character(unique(caret_metrics_all_df$scores)), function(x){
   nn <- x
   
-  #data in long format
+  #data in long format. requires replicated complete block design
+  #NA's are not allowed in groups or blocks; 
+  #if y contains NA's, corresponding blocks are removed and becomes an unreplicated complete block design
   df_new <- caret_metrics_all_df %>%
-    dplyr::filter(scores %in% nn)
+    dplyr::filter(scores %in% nn) %>%
+    dplyr::group_by(label) %>%
+    dplyr::add_count(name = "label_count_with_na") %>%
+    dplyr::ungroup() %>%
+    tidyr::drop_na(estimate) %>%
+    dplyr::group_by(label) %>%
+    dplyr::add_count(name = "label_count_minus_na") %>%
+    dplyr::ungroup() %>%
+    dplyr::filter(label_count_with_na == label_count_minus_na) 
   
   #The ML models serve as the blocks, while sampling methods will be the repeated-measures factor (groups).
   
@@ -26,7 +37,7 @@ friedman_test_metrics_df <- sapply(as.character(unique(caret_metrics_all_df$scor
   out <- df_new %>%
     rstatix::friedman_test(estimate ~ analysis | label)
   
-  result <- tibble(
+  result <- tibble::tibble(
     metric = nn,
     method = out$method,
     n = out$n,
@@ -34,7 +45,7 @@ friedman_test_metrics_df <- sapply(as.character(unique(caret_metrics_all_df$scor
     df = unname(out$df),
     p_value = out$p
   ) %>%
-  mutate(
+  dplyr::mutate(
     p_value = round(p_value, 4),
     significance = ifelse(p_value < 0.05, "Significant",
                           "Not significant")

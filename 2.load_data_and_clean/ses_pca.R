@@ -124,8 +124,11 @@ df_final <- df_clean %>%
   dplyr::left_join(ses_df,
                    by = c( id_vars, wave_id_vars) 
                    ) %>%
-  dplyr::mutate(ses_index = cut(ses_scores, breaks = 5, 
-                         labels = c("Lowest", "Middle low", "Middle", "Middle high", "Highest"))
+  dplyr::mutate(ses_index = cut(ses_scores, breaks = 5,
+                                #negative correlations/loadings with PC1 in ses pc plot
+                                labels = c("Highest", "Middle high", "Middle", "Middle low", "Lowest")
+                                )
+                #, ses_index = factor(ses_index, levels = c("Lowest", "Middle low", "Middle", "Middle high", "Highest"))
                 ) %>%
   labelled::set_variable_labels(#labeling created variables
     ses_scores = "Socio-economic status scores",

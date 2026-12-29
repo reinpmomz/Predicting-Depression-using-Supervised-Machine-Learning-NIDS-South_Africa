@@ -6,10 +6,10 @@ ggtheme_rank_plot()
 
 
 ## Caret rank plot
-caret_varfreq_plot <- sapply(unique(caret_varfreq_df$analysis_name), function(x){
+caret_varfreq_plot <- sapply(unique(caret_varfreq_df$analysis_acronym), function(x){
   nn <- x
   df <- caret_varfreq_df %>%
-    dplyr::filter(analysis_name == nn)
+    dplyr::filter(analysis_acronym == nn)
   p <- ggplot(df, aes(x=new_pos, y= stats::reorder(terms, -new_pos, FUN = mean), fill=n)) +
     geom_tile(color="black") +
     scale_fill_distiller(palette = "Greens", direction=1) +

@@ -73,10 +73,10 @@ df_clean <- df_merged_final %>%
                                                       "Diabetes" = c("Sugar Diabetes.", "Diabetes", "High Blood Sugar"),
                                                       "Pneumonia" = c("Pnimonia", "Pnuemonia", "Neumonia", "Pneumonia"),
                                                       "Kidney Diseases" = c("Renal Failer", "Kidney Failure."),
-                                                      "Brain Diseases" = c("Menengitis", "Meningitis", "Epilepsi", "Apilepcy", "Mennigitis",
-                                                                           "Parkensons Disease"
-                                                                           ),
-                                                      "Lung Diseases" = c("Asthma", "Ashma .", "Lung Infection", "Lung Disases"),
+                                                      "Menengitis" = c("Menengitis", "Meningitis", "Mennigitis"),
+                                                      "Epilepsy" = c( "Epilepsi", "Apilepcy"),
+                                                      "Asthma" = c("Asthma", "Ashma ."),
+                                                      "Lung Diseases" = c("Lung Infection", "Lung Disases"),
                                                       "Heart Disease" = c("Heart Attack", "Congestive Cardiac Failure", "Cough And Heart Attack"),
                                                       "Suicide" = c("Suicide", "Commite Saucide"),
                                                       "Violence" = c("He Snabbed By Gengstars", "Raped And Killed", "Robbed And Stabbed",
@@ -86,15 +86,19 @@ df_clean <- df_merged_final %>%
                                                                                                        "Eletric", "Drowned",
                                                                                                        "He Died When The Mine He Worked In Collapsed." 
                                                                                                        ),
-                                                      "Other" = c("She Could Not Go To The Toilet On Her Own.", "Headach", 
-                                                                  "Something Like", "Headache", "Vaal Sick", "Had A Certain Illness",
-                                                                  "Arthritis", "Maag Op Gestoot", "Cold", "Appendix", "Ulcers",
-                                                                  "Just Got Sick And Past Away", "Back Pain", "Headache And Painning Feet",
-                                                                  "Was Sick But Dont Know Exactly", "He Was Bewitched", "Went For Operation",
-                                                                  "She Just Became Weak,They Don'T Know The Cause Of Death.",
-                                                                  "Had Something Like Sours In His Chest", "He Was Sick.", "Short Illness",
-                                                                  "Leg Problems", "He Got Very Sick", "She Was Sick.", "Unknown Disease"
-                                                                  )
+                                                      "Complicated Signs and Symptoms" = c("Headach", "Headache", "Cold", "Short Illness",
+                                                                                           "He Was Sick.", "She Was Sick.", 
+                                                                                           "Had Something Like Sours In His Chest",
+                                                                                           "He Got Very Sick" , "Headache And Painning Feet"
+                                                                                           , "Vaal Sick", "Had A Certain Illness",
+                                                                                           "Just Got Sick And Past Away", "Maag Op Gestoot"
+                                                                                          ),
+                                                      "Unknown" = c("Unknown Disease", "She Just Became Weak,They Don'T Know The Cause Of Death.",
+                                                                    "He Was Bewitched", "She Could Not Go To The Toilet On Her Own.",  
+                                                                    "Something Like", "Was Sick But Dont Know Exactly"
+                                                                    ), 
+                                                      "Arthritis" = c("Arthritis", "Leg Problems"),
+                                                      "Complications of medical and surgical care" = c("Went For Operation")
                                                       ) #Collapse factor levels for a_rel into defined groups
                 , a_rel = forcats::fct_collapse(a_rel, "Other (specify)" = c("Other", "Other (specify)")
                                                 ) #Collapse factor levels for a_rel into defined groups
@@ -367,6 +371,4 @@ df_clean <- df_merged_final %>%
   labelled::set_variable_labels(!!!new_labels[names(new_labels) %in% names(.)]
                                 ) #labeling variables from data dictionary
 
-
-## saving clean dataset
 

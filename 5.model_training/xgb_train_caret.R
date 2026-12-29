@@ -26,7 +26,7 @@ xgb_train_caret <- sapply(ls(pattern = "^train2"), function(x){
   alpha <- xgb_param[["alpha"]]
   subsample <- xgb_param[["subsample"]]
   xgb_tunegrid <- expand.grid(
-    nrounds = seq(nrounds[1], nrounds[2], length.out=nrounds[3]),
+    nrounds = floor(seq(nrounds[1], nrounds[2], length.out=nrounds[3])),
     #lambda = lambda,
     #alpha = alpha,
     max_depth = max_depth,

@@ -18,6 +18,10 @@ caret_roc_df <- sapply(ls(pattern = "_train_caret$"), function(x){
 
 
 caret_roc_all_df <- do.call("rbind", caret_roc_df) %>%
-  dplyr::mutate(label_auc = paste0(label, " (", auc_estimate, ")")) %>%
-  left_join(data_names_train_df, by = c("analysis"))
+  dplyr::left_join(data_names_train_df, by = c("analysis")) %>%
+  dplyr::left_join(model_names_df, by = c("label")) %>%
+  dplyr::mutate(label_auc = paste0(label, " (", auc_estimate, ")")
+                , label_acronym_auc = paste0(label_acronym, " (", auc_estimate, ")")
+                ) 
+
 

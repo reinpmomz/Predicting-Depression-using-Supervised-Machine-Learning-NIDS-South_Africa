@@ -5,7 +5,8 @@
 *.RData
 
 # rds files
-!*.rds
+*.rds
+!Output/*.rds
 
 # sav files
 *.sav
