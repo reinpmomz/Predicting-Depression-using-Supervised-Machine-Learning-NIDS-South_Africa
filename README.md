@@ -74,6 +74,23 @@ GitHub Actions is a continuous integration and continuous delivery (CI/CD) platf
 
 This repository uses GitHub Actions to automate the build and deployment of a Vetiver API as a Docker image. See `deploy.yml` in the [github workflows folder](.github/workflows)
 
+The YAML file uses GitHub repository secrets for referencing the `DOCKER_USERNAME` and `DOCKER_PASSWORD`. To configure Docker Hub authentication for your GitHub Actions workflow, follow these steps.
+1. Generate a Docker Hub Personal Access Token
+   1. Log in to Docker Hub.
+   2. Click your profile icon.
+   3. Navigate to Account settings.
+   4. Select Personal access tokens.
+   5. Click Generate new token.
+   6. Provide a description, e.g., "Predicting-Anxiety_github actions".
+   7. Set the appropriate access permissions: **Read & Write** – required if GitHub Actions will push Docker images to Docker Hub.
+   8. Generate and copy the token. **Important: Copy the token immediately because Docker Hub may not display it again.**
+    
+2. Add GitHub repository secrets
+   1. Open your GitHub repository.
+   2. Navigate to **Settings → Secrets and variables → Actions**.
+   3. Select **New repository secret**.
+   4. Add the following two secrets: `DOCKER_USERNAME (Your Docker Hub username)` and `DOCKER_PASSWORD (Your Docker Hub Personal Access Token)`
+
 ## Docker image
 
 Pull the API image from Docker hub
