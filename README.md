@@ -118,7 +118,7 @@ http://localhost:8000/metadata
 ```
 **Input data prototype - Expected prediction inputs**
 ```bash
-http://localhost:8000/ping
+http://localhost:8000/prototype
 ```
 **Swagger UI API documentation - Interactive interface for exploring the API**
 ```bash
